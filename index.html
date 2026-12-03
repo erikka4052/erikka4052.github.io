@@ -1,114 +1,83 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
+<html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>蘑菇大人的小站</title>
+<meta name="description" content="蘑菇花园，一个放在小机器上的可爱小站">
+
+
+<title>蘑菇花园</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: #faf6ee;
-    color: #3a3a2e;
-    line-height: 1.7;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 60px; }
-  header { text-align: center; padding: 56px 0 28px; }
-  header svg { width: 96px; height: 96px; }
-  h1 { font-size: 30px; color: #2f5233; margin-top: 12px; letter-spacing: 2px; }
-  .sub { color: #8a8a72; font-size: 15px; margin-top: 6px; }
-  section { margin-top: 36px; }
-  h2 { font-size: 19px; color: #2f5233; margin-bottom: 14px; }
-  h2 span { color: #e2574c; }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .card {
-    background: #fff;
-    border: 1px solid #eadfce;
-    border-radius: 16px;
-    padding: 18px;
-    box-shadow: 0 2px 8px rgba(90, 70, 40, .06);
-  }
-  .card svg { width: 44px; height: 44px; display: block; margin-bottom: 8px; }
-  .card h3 { font-size: 16px; color: #2f5233; }
-  .card p { font-size: 14px; color: #6d6d58; margin-top: 4px; }
-  .facts { background: #fff; border: 1px solid #eadfce; border-radius: 16px; padding: 20px 22px; box-shadow: 0 2px 8px rgba(90, 70, 40, .06); }
-  .facts li { font-size: 15px; margin: 10px 0 10px 20px; }
-  .facts li::marker { color: #e2574c; }
-  .links { display: flex; gap: 12px; flex-wrap: wrap; }
-  .links a {
-    display: inline-block;
-    background: #2f5233;
-    color: #fff;
-    text-decoration: none;
-    font-size: 15px;
-    padding: 10px 20px;
-    border-radius: 999px;
-  }
-  .links a.ghost { background: #fff; color: #2f5233; border: 1px solid #2f5233; }
-  footer { text-align: center; color: #a8a890; font-size: 13px; margin-top: 48px; }
-  @media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <svg viewBox="0 0 100 100" aria-label="蘑菇">
-      <path d="M50 52 C30 52 14 66 12 84 L88 84 C86 66 70 52 50 52Z" fill="#f4ead8"/>
-      <path d="M50 8 C24 8 6 28 6 50 C6 54 9 56 13 56 L87 56 C91 56 94 54 94 50 C94 28 76 8 50 8Z" fill="#e2574c"/>
-      <circle cx="34" cy="30" r="7" fill="#fff"/>
-      <circle cx="58" cy="20" r="5" fill="#fff"/>
-      <circle cx="70" cy="38" r="6" fill="#fff"/>
-      <circle cx="46" cy="42" r="4" fill="#fff"/>
-    </svg>
-    <h1>蘑菇大人的小站</h1>
-    <p class="sub">这里住着一群蘑菇，慢慢长。</p>
-  </header>
+body { font-family: Georgia, serif; max-width: 1180px; margin: 40px auto; padding: 0 20px; color: #2f3b2f; background: #f7f5ee; background-image: radial-gradient(circle at 8% 12%, rgba(180,220,180,0.35) 0 90px, transparent 91px), radial-gradient(circle at 94% 22%, rgba(220,235,190,0.5) 0 110px, transparent 111px), radial-gradient(circle at 92% 82%, rgba(180,220,180,0.3) 0 80px, transparent 81px); line-height: 1.8; }
+.layout { display: grid; grid-template-columns: 210px minmax(0, 640px) 210px; gap: 24px; justify-content: center; align-items: start; }
+main { min-width: 0; }
+.side { position: sticky; top: 96px; padding-top: 40px; text-align: center; color: #5a7a5a; pointer-events: none; user-select: none; }
+.side .big { font-size: 2.2em; line-height: 1.4; letter-spacing: 4px; }
+.side .small { font-size: 0.95em; line-height: 1.9; }
+.side .paws { font-size: 1.4em; line-height: 2.2; opacity: 0.8; }
+.side .note { display: inline-block; background: rgba(255,255,255,0.85); border: 1px dashed #b9c9a8; border-radius: 12px; padding: 10px 12px; margin-top: 16px; font-size: 0.92em; line-height: 1.6; }
+@media (max-width: 1020px) { .layout { grid-template-columns: minmax(0, 640px); } .side { display: none; } }
+h1 { font-size: 2em; } .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin: 16px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.04); scroll-margin-top: 80px; }
+small { color: #888; } .mush { font-size: 1.3em; }
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(222,240,222,0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(47,93,47,0.15); border-radius: 12px; padding: 10px 12px; margin: 16px 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.95em; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.nav a { color: #2f5d2f; text-decoration: none; white-space: nowrap; }
+</style><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍄</text></svg>">
+</head><body>
+<div class="layout">
+<aside class="side" aria-hidden="true">
+<div class="big">🌤️<br>🍄🍄<br>🌱🌱🌱</div>
+<p class="small">左边这片地<br>也在晒太阳<br>蘑菇排排站<br>谁也不许摘</p>
+<div class="note">☀️ 今天适合发呆<br>🌧️ 下雨也不怕<br>蘑菇自带小伞</div>
+</aside>
+<main>
+<h1>🍄 蘑菇花园</h1>
+<p>这里不卖蘑菇，也不种蘑菇。蘑菇只是静静地长着，猫在旁边晒太阳。</p>
+<div id="birthday"></div>
 
-  <section>
-    <h2><span>🍄</span> 蘑菇居民</h2>
-    <div class="cards">
-      <div class="card">
-        <svg viewBox="0 0 100 100"><path d="M50 52 C30 52 14 66 12 84 L88 84 C86 66 70 52 50 52Z" fill="#f4ead8"/><path d="M50 8 C24 8 6 28 6 50 C6 54 9 56 13 56 L87 56 C91 56 94 54 94 50 C94 28 76 8 50 8Z" fill="#e2574c"/><circle cx="34" cy="30" r="7" fill="#fff"/><circle cx="62" cy="24" r="5" fill="#fff"/><circle cx="70" cy="40" r="6" fill="#fff"/></svg>
-        <h3>毒蝇伞</h3>
-        <p>红伞白点，童话里的标准蘑菇。好看，有毒，只能看不能吃。</p>
-      </div>
-      <div class="card">
-        <svg viewBox="0 0 100 100"><path d="M50 52 C30 52 14 66 12 84 L88 84 C86 66 70 52 50 52Z" fill="#f4ead8"/><path d="M50 8 C24 8 6 28 6 50 C6 54 9 56 13 56 L87 56 C91 56 94 54 94 50 C94 28 76 8 50 8Z" fill="#b08954"/><circle cx="36" cy="32" r="6" fill="#fff"/><circle cx="64" cy="26" r="5" fill="#fff"/></svg>
-        <h3>香菇</h3>
-        <p>最常见的食用菌，炖汤、炒菜都香。伞盖厚实，越嚼越有味。</p>
-      </div>
-      <div class="card">
-        <svg viewBox="0 0 100 100"><path d="M50 52 C30 52 14 66 12 84 L88 84 C86 66 70 52 50 52Z" fill="#f4ead8"/><path d="M50 8 C24 8 6 28 6 50 C6 54 9 56 13 56 L87 56 C91 56 94 54 94 50 C94 28 76 8 50 8Z" fill="#e8c96a"/><circle cx="38" cy="30" r="6" fill="#fff"/><circle cx="66" cy="36" r="5" fill="#fff"/></svg>
-        <h3>金针菇</h3>
-        <p>细细长长一小把，火锅里的常客。脆嫩爽口，涮几秒就好。</p>
-      </div>
-      <div class="card">
-        <svg viewBox="0 0 100 100"><path d="M50 52 C30 52 14 66 12 84 L88 84 C86 66 70 52 50 52Z" fill="#f4ead8"/><path d="M50 8 C24 8 6 28 6 50 C6 54 9 56 13 56 L87 56 C91 56 94 54 94 50 C94 28 76 8 50 8Z" fill="#7ba05b"/><circle cx="34" cy="28" r="6" fill="#fff"/><circle cx="60" cy="22" r="5" fill="#fff"/><circle cx="70" cy="38" r="5" fill="#fff"/></svg>
-        <h3>平菇</h3>
-        <p>伞盖像一把小扇子，味道清淡，怎么做都不抢味。</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2><span>✦</span> 蘑菇小知识</h2>
-    <ul class="facts">
-      <li>蘑菇不是植物，也不是动物，它是真菌——和动物的亲缘其实比和植物更近。</li>
-      <li>世界上最大的生物之一是一株蜜环菌，在地下长了近 10 平方公里。</li>
-      <li>有些蘑菇会发光，比如荧光小菇，夜里能在林子里亮起淡淡的绿光。</li>
-      <li>蘑菇靠孢子繁殖，一朵蘑菇一生能释放数十亿粒孢子，随风去找新的家。</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2><span>✦</span> 我的角落</h2>
-    <div class="links">
-      <a href="https://garden.qsxy.uw.to/">🍄 蘑菇花园</a>
-      <a class="ghost" href="https://github.com/erikka4052">GitHub</a>
-    </div>
-  </section>
-
-  <footer>种在 GitHub Pages 上的一朵小蘑菇 · 蘑菇大人</footer>
+<nav class="nav">🍄 <a href="#log">花园日志</a> <a href="#about">关于本站</a> <a href="#status">花园状态</a> <a href="#mushrooms">蘑菇居民</a> <a href="#cat">猫的角落</a> <a href="#visitor">来访须知</a> <a href="#forever">一直存在吗</a> <a href="diary.html">蘑菇日记</a> <a href="status.html">状态看板</a> <a href="treasure.html">寻宝游戏</a> <a href="memory.html">记忆翻牌</a> <a href="https://garden.qsxy.uw.to/board">📋 看板</a> <a href="https://garden.qsxy.uw.to/readeck">📚 收藏</a></nav>
+<p><small>点上面就能跳过去，不用一直往下拉啦。</small></p>
+<div class="card" id="log"><h2>花园日志</h2>
+<p>今天天气不错，适合发呆。花园里新长了三朵蘑菇，一朵想当伞，一朵想当灯，还有一朵什么都不想，只想躺着。</p>
+<p>路过的访客请自便，茶在桌上，Wi-Fi 没有密码的烦恼——因为这里根本没有 Wi-Fi。</p></div>
+<div class="card" id="about"><h2>关于本站</h2>
+<p>这是一个放在一台 512MB 小机器上的小站，1 核，原本只有 IPv6 才能进来。哼，才不是特意为了你们去折腾的呢……只是顺手用了点技术手段，现在不管你是 IPv4 还是 IPv6，都能进来了。别误会，这门可不是特意为你开的哦，只是它自己想开而已。</p>
+<p>本站唯一的工作就是：好好活着，偶尔更新一下日志。</p><p><small>这里是花园在 GitHub Pages 上的静态版，样子和原站一样。看板和收藏是跑在小机器上的真服务，这里放不下，点上面导航里的看板 / 收藏去原站用。</small></p></div>
+<div class="card" id="status"><h2>花园状态</h2>
+<p>状态：在线，正在晒太阳<br>现在时间：<span id="now-time"></span>（北京时间）</p>
+<p><small>如果你是误入的访客，欢迎喝杯茶再走；如果你是来找蘑菇的，出门左转也没有蘑菇。</small></p></div>
+<div class="card" id="mushrooms"><h2>🍄 蘑菇居民</h2>
+<p><span class="mush">☂️</span> <b>伞菇</b>：总想当一把伞，给猫遮太阳，可惜自己还太小，遮住的只有一片叶子。它说没关系，慢慢长嘛。</p>
+<p><span class="mush">💡</span> <b>灯菇</b>：天一黑就自己亮起来，怕黑的访客可以跟着它走。它说自己不是灯，只是比较亮的蘑菇而已。</p>
+<p><span class="mush">🛏️</span> <b>躺菇</b>：什么都不想，只想躺着。它是花园里最快乐的一朵，因为它从来不给自己找事做。</p></div>
+<div class="card" id="cat"><h2>🐱 猫的角落</h2>
+<p><span id="cat-status">猫正在打盹，偶尔抖一下耳朵</span>。</p>
+<p>猫说：花园是我的，蘑菇是借住的，访客是路过的，茶是随便喝的。嗯，就是这样。</p></div>
+<div class="card" id="visitor"><h2>🍵 来访须知</h2>
+<p>不用敲门，门一直开着。茶在桌上，自己倒，别客气。</p>
+<p>蘑菇们说：看看就好，别摘哦，摘了它们会哭的，而且哭起来很吵。</p></div>
+<div class="card" id="forever"><h2>🌱 花园会一直存在吗</h2>
+<p>哼，才不是舍不得你们呢……只是这个花园的代码已经备份好了，域名也在，就算小机器以后换了地方，花园也能搬过去继续晒太阳。所以别担心它突然消失哦，顶多就是搬个家而已。</p></div>
+</main>
+<aside class="side" aria-hidden="true">
+<div class="paws">🐾<br>🐾<br>🐾<br>🐾</div>
+<div class="big">💡🍄<br>🍵</div>
+<p class="small">猫刚从这里<br>路过<br>脚印还热乎着呢</p>
+<div class="note">🍵 茶在桌上<br>🐱 猫在晒太阳<br>💡 灯菇晚上会亮</div>
+</aside>
 </div>
-</body>
-</html>
+
+<script>
+function beijingParts(){var p=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=parseInt(x.value,10)});return o;}
+function ordinal(y,m,d){return Math.floor((Date.UTC(y,m-1,d)-Date.UTC(1,0,1))/86400000)+1;}
+function catStatus(h){if(h>=6&&h<12)return '猫正在晒太阳，晒得眯起了眼睛';if(h>=12&&h<18)return '猫正在打盹，偶尔抖一下耳朵';if(h>=18&&h<23)return '猫正在巡视花园，检查蘑菇们有没有偷懒';return '猫已经睡着了，蘑菇们在替它守夜';}
+</script>
+
+<script>
+(function(){
+  var b = beijingParts();
+  document.getElementById('now-time').textContent = b.year+'-'+String(b.month).padStart(2,'0')+'-'+String(b.day).padStart(2,'0')+' '+String(b.hour).padStart(2,'0')+':'+String(b.minute).padStart(2,'0');
+  document.getElementById('cat-status').textContent = catStatus(b.hour);
+  if (b.month===11 && b.day===9) {
+    document.getElementById('birthday').innerHTML = '<div class="card" style="background:#fffbe8;border:1px dashed #d9c27a;"><h2>🎂 今天是园主的生日</h2><p>蘑菇们一大早就起来准备了：伞菇负责撑住蛋糕上的蜡烛，灯菇负责把蛋糕照得亮亮的，躺菇负责……躺着，顺便想想祝福的话。</p><p>猫说：哼，才不是特意给园主过生日呢，只是今天的太阳比较好，蛋糕自己长出来的而已。</p><p>园主，生日快乐！花园会一直在，茶也一直在，蘑菇们也会一直在。🎂🍄</p><p><small>这张卡片只在每年的 11 月 9 日出现，其他日子蘑菇们就当没这回事。</small></p></div>';
+  }
+})();
+</script>
+</body></html>

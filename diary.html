@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蘑菇日记</title>
+<style>
+body { font-family: Georgia, serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #2f3b2f; background: #f7f5ee; line-height: 1.8; }
+h1 { font-size: 2em; } .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin: 16px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+small { color: #888; } a { color: #2f5d2f; }
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(222,240,222,0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(47,93,47,0.15); border-radius: 12px; padding: 10px 12px; margin: 16px 0; }
+</style></head><body>
+<h1>🍄 蘑菇日记</h1>
+<p>这里没有谁的私事，只有蘑菇们的瞎想。蘑菇们自己当主角，自己写日记，访客只是路过看看，不会留下任何记录。</p>
+<nav class="nav">🍄 <a href="index.html">回花园首页</a></nav>
+<div class="card"><h2 id="diary-title"></h2>
+<p><b id="diary-who"></b></p>
+<p id="diary-text"></p>
+<p><small>日记是提前写好的虚构小故事，按日期轮流换一篇，明天再来就是另一朵蘑菇值班。它不是实时记录，也不会记下谁来过。</small></p></div>
+
+<script>
+function beijingParts(){var p=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=parseInt(x.value,10)});return o;}
+function ordinal(y,m,d){return Math.floor((Date.UTC(y,m-1,d)-Date.UTC(1,0,1))/86400000)+1;}
+function catStatus(h){if(h>=6&&h<12)return '猫正在晒太阳，晒得眯起了眼睛';if(h>=12&&h<18)return '猫正在打盹，偶尔抖一下耳朵';if(h>=18&&h<23)return '猫正在巡视花园，检查蘑菇们有没有偷懒';return '猫已经睡着了，蘑菇们在替它守夜';}
+</script>
+
+<script>
+var DIARY = [["☂️", "伞菇", "今天想当一把伞", "我是伞菇，今天又在练习当伞。早上我努力张开伞盖，想给猫遮一点太阳，结果只遮住了一片叶子。没关系，慢慢长嘛，明天再试一次，反正太阳也不着急。"], ["💡", "灯菇", "天黑了，我亮了", "我是灯菇，天一黑我就自己亮起来了。今晚有一只小蚂蚁路过，怕黑，我就陪它走了一小段路。它说谢谢，我说不用谢，我又不是灯，只是比较亮的蘑菇而已。"], ["🛏️", "躺菇", "躺着也是一种正事", "我是躺菇，今天什么都没做，只想躺着。躺着看云，躺着听风，躺着想明天躺在哪里。花园里最快乐的蘑菇就是我，因为我从来不给自己找事做。"], ["🐱", "猫", "晒太阳是正经工作", "猫今天晒了一整天太阳，晒得眯起了眼睛。它说晒太阳是正经工作，不能偷懒。蘑菇们在旁边排排站，也跟着晒，晒得暖乎乎的。"], ["🍵", "茶桌", "茶凉了也没关系", "桌上的茶今天又凉了，访客来了就自己倒，没人客气。茶凉了可以再倒，日子凉了也没关系，花园里一直都有热乎的太阳可以借一点。"], ["🌧️", "伞菇", "下雨天，蘑菇最开心", "今天下了一点小雨，蘑菇们都开心坏了。伞菇说这下不用练习当伞了，雨自己就是伞。躺菇说雨声是最好的催眠曲，一听就想躺得更平一点。"], ["🦋", "灯菇", "一只蝴蝶来做客", "今天有一只蝴蝶来花园做客，停在灯菇头上休息了一会儿。蘑菇们都屏住呼吸，怕吓跑它。蝴蝶走的时候翅膀扇了扇，像是说了声再见。"], ["🌙", "灯菇", "夜里，花园自己发光", "夜里花园很安静，只有灯菇在发光。它说夜里不用怕黑，花园自己会亮。猫已经睡着了，蘑菇们替它守夜，守到星星都打哈欠。"], ["🌱", "躺菇", "新长出来的小蘑菇", "花园角落今天又冒出了一朵很小很小的蘑菇，还没想好要当什么。伞菇说慢慢想，灯菇说不着急，躺菇说先躺着，想不出来也没关系。"], ["🍄", "蘑菇们", "才不是特意写给你们看的", "蘑菇们今天一起写日记，写完又有点不好意思。它们说，才不是特意写给你们看的呢，只是日记本自己想被翻开而已。哼，就是这样。"]];
+(function(){
+  var b = beijingParts();
+  var e = DIARY[ordinal(b.year,b.month,b.day) % DIARY.length];
+  var ds = b.year+'-'+String(b.month).padStart(2,'0')+'-'+String(b.day).padStart(2,'0');
+  document.getElementById('diary-title').textContent = e[0]+' '+ds+' · '+e[2];
+  document.getElementById('diary-who').textContent = e[1]+'说：';
+  document.getElementById('diary-text').textContent = e[3];
+})();
+</script>
+</body></html>

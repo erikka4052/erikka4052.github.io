@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花园状态小看板</title>
+<style>
+body { font-family: Georgia, serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #2f3b2f; background: #f7f5ee; line-height: 1.8; }
+h1 { font-size: 2em; } .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin: 16px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+small { color: #888; } a { color: #2f5d2f; }
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(222,240,222,0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(47,93,47,0.15); border-radius: 12px; padding: 10px 12px; margin: 16px 0; }
+</style></head><body>
+<h1>🌱 花园状态小看板</h1>
+<p>这是蘑菇们眼里的花园状态，是虚构的小故事，不是机器的真实配置。机器的真实情况不会写在这里，只会在私下告诉花园的主人。</p>
+<nav class="nav">🍄 <a href="index.html">回花园首页</a> <a href="diary.html">蘑菇日记</a></nav>
+<div class="card"><h2>🟢 花园今天怎么样</h2>
+<p>状态：在线，正在晒太阳<br>现在时间：<span id="now-time"></span>（北京时间）<br>猫：<span id="cat-status"></span></p>
+<p>花园的门一直开着，茶在桌上，访客请自便。</p></div>
+<div class="card"><h2 id="weather-title">花园天气（虚构）</h2>
+<p><b id="weather-head"></b></p>
+<p id="weather-text"></p></div>
+<div class="card"><h2>🍄 蘑菇们今天在干嘛</h2>
+<p>☂️ 伞菇：还在练习当伞，遮住了一片叶子就很开心。<br>💡 灯菇：天黑了就自己亮起来，怕黑的访客可以跟着它走。<br>🛏️ 躺菇：什么都不想，只想躺着，今天也是最快乐的一朵。</p>
+<p><small>哼，才不是特意写给你们看的呢，只是看板自己想被翻开而已。</small></p></div>
+
+<script>
+function beijingParts(){var p=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=parseInt(x.value,10)});return o;}
+function ordinal(y,m,d){return Math.floor((Date.UTC(y,m-1,d)-Date.UTC(1,0,1))/86400000)+1;}
+function catStatus(h){if(h>=6&&h<12)return '猫正在晒太阳，晒得眯起了眼睛';if(h>=12&&h<18)return '猫正在打盹，偶尔抖一下耳朵';if(h>=18&&h<23)return '猫正在巡视花园，检查蘑菇们有没有偷懒';return '猫已经睡着了，蘑菇们在替它守夜';}
+</script>
+
+<script>
+var WEATHER = [["☀️", "今天花园的天气：阳光很好，适合发呆", "太阳把蘑菇们晒得暖乎乎的，伞菇说今天不用练习当伞了，太阳自己就是最好的伞。"], ["🌤️", "今天花园的天气：多云，云在慢慢走", "云走得很慢，蘑菇们跟着云一起慢。躺菇说这种天气最适合躺着，连风都不催人。"], ["🌧️", "今天花园的天气：下了一点小雨", "小雨落在蘑菇伞盖上，滴答滴答的。蘑菇们说雨是最好的音乐，听着听着就想再长高一点。"], ["🌙", "今天花园的天气：夜里很安静，星星很多", "夜里花园自己发光，灯菇亮着，猫睡着了，蘑菇们替它守夜，守到星星都打哈欠。"]];
+(function(){
+  var b = beijingParts();
+  document.getElementById('now-time').textContent = b.year+'-'+String(b.month).padStart(2,'0')+'-'+String(b.day).padStart(2,'0')+' '+String(b.hour).padStart(2,'0')+':'+String(b.minute).padStart(2,'0');
+  document.getElementById('cat-status').textContent = catStatus(b.hour);
+  var w = WEATHER[ordinal(b.year,b.month,b.day) % WEATHER.length];
+  document.getElementById('weather-title').textContent = w[0]+' 花园天气（虚构）';
+  document.getElementById('weather-head').textContent = w[1];
+  document.getElementById('weather-text').textContent = w[2];
+})();
+</script>
+</body></html>

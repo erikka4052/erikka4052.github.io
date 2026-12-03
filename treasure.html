@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寻宝小游戏</title>
+<style>
+body { font-family: Georgia, serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #2f3b2f; background: #f7f5ee; line-height: 1.8; }
+h1 { font-size: 2em; } .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin: 16px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+small { color: #888; } a { color: #2f5d2f; }
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(222,240,222,0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(47,93,47,0.15); border-radius: 12px; padding: 10px 12px; margin: 16px 0; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.spot { font-size: 2em; padding: 18px 0; border: 1px solid #ddd; border-radius: 12px; background: #fff; cursor: pointer; }
+.spot:disabled { cursor: default; opacity: 0.9; }
+button.replay { font-size: 1em; padding: 10px 18px; border-radius: 12px; border: 1px solid #b9c9a8; background: #eaf3e6; cursor: pointer; }
+</style></head><body>
+<h1>🍄 寻宝小游戏</h1>
+<p>花园里藏了 3 朵蘑菇，点一点下面的草丛、石头和叶子，把它们找出来吧。找到就好，别摘哦，蘑菇们会开心的。</p>
+<nav class="nav">🍄 <a href="index.html">回花园首页</a> <a href="diary.html">蘑菇日记</a> <a href="status.html">状态看板</a></nav>
+<div class="card">
+<p id="msg">已经找到 0 / 3 朵蘑菇，快点一点试试吧。</p>
+<div class="grid" id="grid"></div>
+<p id="win" style="display:none">🎉 你找到所有蘑菇啦！蘑菇们说：看看就好，别摘哦，谢谢你陪它们玩。</p>
+<button class="replay" onclick="location.reload()">再玩一次</button>
+<p><small>蘑菇藏的位置每次打开页面都会重新随机，只存在你的浏览器里，不会存到花园，也不会记下谁来过。</small></p>
+</div>
+<script>
+var spots = ["🌱","🌿","🍂","🪨","🍃","🌾","🍁","🪵","🌷","🍀","🌼","🐾"];
+var hidden = new Set();
+while (hidden.size < 3) { hidden.add(Math.floor(Math.random() * 12)); }
+var found = 0;
+var grid = document.getElementById("grid");
+var msg = document.getElementById("msg");
+var win = document.getElementById("win");
+spots.forEach(function(icon, i) {
+  var b = document.createElement("button");
+  b.className = "spot";
+  b.textContent = icon;
+  b.onclick = function() {
+    b.disabled = true;
+    if (hidden.has(i)) {
+      b.textContent = "🍄";
+      found += 1;
+      msg.textContent = "已经找到 " + found + " / 3 朵蘑菇，继续找吧。";
+      if (found === 3) { win.style.display = "block"; msg.textContent = "已经找到 3 / 3 朵蘑菇，全找到了！"; }
+    } else {
+      b.textContent = "🍃";
+      msg.textContent = "这里只有草，蘑菇不在这里，已经找到 " + found + " / 3 朵。";
+    }
+  };
+  grid.appendChild(b);
+});
+</script>
+</body></html>

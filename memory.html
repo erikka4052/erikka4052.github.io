@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蘑菇记忆翻牌</title>
+<style>
+body { font-family: Georgia, serif; max-width: 640px; margin: 40px auto; padding: 0 20px; color: #2f3b2f; background: #f7f5ee; line-height: 1.8; }
+h1 { font-size: 2em; } .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin: 16px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+small { color: #888; } a { color: #2f5d2f; }
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(222,240,222,0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(47,93,47,0.15); border-radius: 12px; padding: 10px 12px; margin: 16px 0; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+.cardbtn { font-size: 2em; padding: 18px 0; border: 1px solid #ddd; border-radius: 12px; background: #eaf3e6; cursor: pointer; }
+.cardbtn:disabled { cursor: default; }
+.cardbtn.open { background: #fff; }
+.cardbtn.done { background: #fffbe8; border-color: #d9c27a; }
+button.replay { font-size: 1em; padding: 10px 18px; border-radius: 12px; border: 1px solid #b9c9a8; background: #eaf3e6; cursor: pointer; }
+</style></head><body>
+<h1>🍄 蘑菇记忆翻牌</h1>
+<p>花园里的朋友们都藏到牌后面了：伞菇、灯菇、躺菇、猫、蝴蝶和茶杯，每位都有两张一模一样的牌。翻开两张，是一对就留下来，不是就再翻回去，看看你用几下能把 6 对全找出来。</p>
+<nav class="nav">🍄 <a href="index.html">回花园首页</a> <a href="diary.html">蘑菇日记</a> <a href="status.html">状态看板</a> <a href="treasure.html">寻宝游戏</a></nav>
+<div class="card">
+<p id="msg">已经配对 0 / 6 对，翻了 0 下，点一张牌开始吧。</p>
+<div class="grid" id="grid"></div>
+<p id="win" style="display:none">🎉 全配对啦！蘑菇们说：记性真好，茶都给你多倒一杯，不过别骄傲，哼。</p>
+<button class="replay" onclick="location.reload()">再玩一次</button>
+<p><small>牌的顺序每次打开页面都会重新洗牌，只存在你的浏览器里，不会存到花园，也不会记下谁来过。</small></p>
+</div>
+<script>
+var friends = ["☂️", "💡", "🛏️", "🐱", "🦋", "🍵"];
+var deck = friends.concat(friends);
+for (var i = deck.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
+var first = null, lock = false, pairs = 0, flips = 0;
+var grid = document.getElementById("grid");
+var msg = document.getElementById("msg");
+var win = document.getElementById("win");
+function updateMsg() { msg.textContent = "已经配对 " + pairs + " / 6 对，翻了 " + flips + " 下，继续找吧。"; }
+deck.forEach(function(emoji) {
+  var b = document.createElement("button");
+  b.className = "cardbtn";
+  b.textContent = "🍄";
+  b.onclick = function() {
+    if (lock || b.disabled || b === first) { return; }
+    flips += 1;
+    b.textContent = emoji;
+    b.classList.add("open");
+    if (!first) { first = b; updateMsg(); return; }
+    var second = b;
+    if (first.textContent === second.textContent) {
+      first.disabled = true; second.disabled = true;
+      first.classList.add("done"); second.classList.add("done");
+      first = null; pairs += 1; updateMsg();
+      if (pairs === 6) { win.style.display = "block"; msg.textContent = "已经配对 6 / 6 对，翻了 " + flips + " 下，全找到了！"; }
+    } else {
+      lock = true; updateMsg();
+      var prev = first; first = null;
+      setTimeout(function() { prev.textContent = "🍄"; second.textContent = "🍄"; prev.classList.remove("open"); second.classList.remove("open"); lock = false; }, 900);
+    }
+  };
+  grid.appendChild(b);
+});
+</script>
+</body></html>
